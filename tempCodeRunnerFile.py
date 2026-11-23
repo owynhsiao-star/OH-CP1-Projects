@@ -1,1 +1,1 @@
-finishline=t.Turtle()
+        if r["choice"]=="Minimum":
