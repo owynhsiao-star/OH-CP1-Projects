@@ -25,5 +25,6 @@
 #ELSE r is a path
 #SET xlist to (mazex, mazex2, mazex3, mazex4, mazex5, mazex6, mazex7, mazex8, mazex9, mazex10)
 #SET ylist to (mazey, mazey2, mazey3, mazey4, mazey5, mazey6, mazey7, mazey8, mazey9, mazey10)
-#SET xlist to (mazex, mazex2, mazex3, mazex4, mazex5, mazex6, mazex7, mazex8, mazex9, mazex10)
 #SET 2list to (xlist, ylist)
+
+#I'll make four turtle variables, start one at each corner, and have them draw in the walls until they meet in the center
