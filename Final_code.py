@@ -206,9 +206,12 @@ def storage():
             "   the door to leave").strip().title()
             if ch == "crates":
                 if hitem1==crowbar or hitem2==crowbar:
-                    print("Gruel fell onto the floor, in a puddle, theres a key in the puddle")
-                    print("You got the kitchen key")
-                    kitaccess=True
+                    if kitaccess==False:
+                        print("Gruel fell onto the floor, in a puddle, theres a key in the puddle")
+                        print("You got the kitchen key")
+                        kitaccess=True
+                    if kitaccess==True:
+                        print("Nothing left for you here")
             if ch == "The door to leave":
                 leave=True
                 return
@@ -263,8 +266,6 @@ def dining_room():
                 return
             else:
                 print("Please choose an actual answer")
-        else:
-            print("It's locked")
             return
 
 def office1():
@@ -334,8 +335,6 @@ def office1():
                 return
             else:
                 print("Please choose an actual answer")
-        else:
-            print("It's locked")
             return
 
         
@@ -406,8 +405,6 @@ def office2():
                 return
             else:
                 print("Please choose an actual answer")
-        else:
-            print("It's locked")
             return
 
 
@@ -476,8 +473,6 @@ def office3():
                 return
             else:
                 print("Please choose an actual answer")
-        else:
-            print("It's locked")
             return
 
 
@@ -524,8 +519,7 @@ def breakroom():
                 return
             else:
                 print("Please choose an actual answer")
-        else:
-            print("It's locked")
+
             return
 
 
@@ -639,15 +633,137 @@ def exec1():
                         print("Try yes or no")
         while leave == False:
             ch=input("You see:" \
-            "   a mirror" \
+            "   a man under the table" \
             "   the door to leave").strip().title()
-            if ch == "a mirror":
-                mirror()
+            if ch == "The man":
+                if puzzlesolved==False:
+                    if abrase>9:
+                        print("You said something rude")
+                        print("He told you the answer to the puzzle")
+                        puzzlesolved=True
+                    else:
+                        print("He looks hungry")
+                        if hitem1==gruel or hitem2==gruel:
+                            ch=input("Give him gruel?").strip().title()
+                            if ch=="Yes":
+                                print("He told you the answer to the puzzle")
+                                puzzlesolved=True
+                                if hitem1==gruel:
+                                    hitem1=""
+                                elif hitem2==gruel:
+                                    hitem2=""
+                            if ch=="No":
+                                print("He is still hungry")
+                elif puzzlesolved==True:
+                    print("Thank you")
             if ch == "The door to leave":
                 leave=True
                 return
             else:
                 print("Please choose an actual answer")
-        else:
-            print("It's locked")
             return
+
+
+def exec2():
+        leave=False 
+        if hitem1==gruel and health<10 or hitem2==gruel and health<10:
+            ch=input("Heal? ").title().strip()
+            if ch=="Yes":
+                health+=1
+                if hitem1==gruel:
+                    hitem1=""
+                elif hitem2==gruel:
+                    hitem2=""
+        if notesaccess==True:
+                while True:
+                    ch=input("Take notes? ").title().strip
+                    if ch == "Yes":
+                        notesx=input("Write notes here: ")
+                        dex=notes.index("")
+                        notes.pop(dex)
+                        notes.insert(dex, notesx)
+                    if ch == "No":
+                        ch=input("read notes?")
+                        if ch == "Yes":
+                            for i in notes:
+                                print(i)
+                                break
+                            break
+                        if ch == "No":
+                            print("")
+                            break
+                        else:
+                            print("Try 'yes' or 'no'")
+                    else:
+                        print("Try yes or no")
+        while leave == False:
+            ch=input("You see:" \
+            "   a computer" \
+            "   the door to leave").strip().title()
+            if ch == "The computer":
+                if puzzlesolved==False:
+                    print("Something to do first")
+                elif puzzlesolved==True:
+                    print("The basement just opened, didn't it?")
+                    baseopen=True
+            if ch == "The door to leave":
+                leave=True
+                return
+            else:
+                print("Please choose an actual answer")
+        return
+
+
+def exec3():
+        leave=False 
+        if hitem1==gruel and health<10 or hitem2==gruel and health<10:
+            ch=input("Heal? ").title().strip()
+            if ch=="Yes":
+                health+=1
+                if hitem1==gruel:
+                    hitem1=""
+                elif hitem2==gruel:
+                    hitem2=""
+        if notesaccess==True:
+                while True:
+                    ch=input("Take notes? ").title().strip
+                    if ch == "Yes":
+                        notesx=input("Write notes here: ")
+                        dex=notes.index("")
+                        notes.pop(dex)
+                        notes.insert(dex, notesx)
+                    if ch == "No":
+                        ch=input("read notes?")
+                        if ch == "Yes":
+                            for i in notes:
+                                print(i)
+                                break
+                            break
+                        if ch == "No":
+                            print("")
+                            break
+                        else:
+                            print("Try 'yes' or 'no'")
+                    else:
+                        print("Try yes or no")
+        while leave == False:
+            if flashlightcollect==False:
+                ch=input("You see:" \
+                "   a flashlight" \
+                "   the door to leave").strip().title()
+                if ch == "The flashlight":
+                    if hitem1=="":
+                        hitem1=flashlight
+                    elif hitem2=="":
+                        hitem2=flashlight
+                    else:
+                        print("Your hands are full")
+            if flashlightcollect==True:
+                print("An empty box")
+                leave=True
+            if ch == "The door to leave":
+                leave=True
+                return
+            else:
+                print("Please choose an actual answer")
+        return
