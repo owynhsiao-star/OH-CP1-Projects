@@ -833,12 +833,12 @@ def basement():
             "   electrical room" \
             "   bedroom" \
             "   grey door" \
-            "   door to leave").capitalize()
+            "   door to leave ").capitalize()
             if ch=="Electrical room":
                 while leave2==False:
                     ch=input("You see:" \
                     "   electrical box" \
-                    "   the door to leave")
+                    "   the door to leave ")
                     if ch=="Electrical box":
                         ch=input("Turn the switch off? ").strip().capitalize()
                         if ch=="Yes":
@@ -857,7 +857,7 @@ def basement():
                     ch=input("You see: " \
                     "   It's cradle" \
                     "   a notepad" \
-                    "   the door to leave").capitalize()
+                    "   the door to leave ").capitalize()
                     if ch=="Cradle":
                         print("A cradle and it's watchful eye")
                         if cry==True:
@@ -1003,4 +1003,3 @@ def outside():
 
 
 outside()
-    
