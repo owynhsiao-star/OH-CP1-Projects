@@ -7,6 +7,9 @@ kitaccess=False
 storageaccess=False
 flee=False
 dead=False
+cry=False
+look=False
+inhaven=False
 
 umbrellacollect=False
 flashlightcollect=False
@@ -68,7 +71,6 @@ penandpaper=["Tool", 10]
 raincoat=["Tool"]
 
 
-
 mainplacelist=["office building", "food building", "executive building", "outside"]
 
 """def computer():
@@ -76,6 +78,7 @@ mainplacelist=["office building", "food building", "executive building", "outsid
 
 
 def mirror():
+    global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
     ch=input("Which room would you like to mirror? ")
     if ch=="Kitchen":
         ch=input("You see" \
@@ -102,10 +105,11 @@ def mirror():
 
 
 def kitchen():
+    global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
     if kitaccess==True:
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -114,20 +118,20 @@ def kitchen():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -138,7 +142,7 @@ def kitchen():
             ch=input("You see:" \
             "   gruel" \
             "   knife" \
-            "   the door to leave").strip().title()
+            "   the door to leave").strip().capitalize()
             if ch == "Gruel":
                 if hitem1=="":
                     hitem1=gruel
@@ -168,10 +172,11 @@ def kitchen():
 
     
 def storage():
+    global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
     if storageaccess==True:
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -180,20 +185,20 @@ def storage():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -203,7 +208,7 @@ def storage():
         while leave == False:
             ch=input("You see:" \
             "   crates" \
-            "   the door to leave").strip().title()
+            "   the door to leave").strip().capitalize()
             if ch == "crates":
                 if hitem1==crowbar or hitem2==crowbar:
                     if kitaccess==False:
@@ -217,15 +222,16 @@ def storage():
                 return
             else:
                 print("Please choose an actual answer")
-        else:
-            print("It's locked")
-            return
+    else:
+        print("It's locked")
+        return 
 
 
 def dining_room():
+        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -234,20 +240,20 @@ def dining_room():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -257,11 +263,11 @@ def dining_room():
         while leave == False:
             ch=input("You see:" \
             "   the drawer" \
-            "   the door to leave").strip().title()
-            if ch == "the drawer":
+            "   the door to leave").strip().capitalize()
+            if ch == "The drawer":
                 print("You taped your wounds shut")
                 health+=1
-            if ch == "The door to leave":
+            elif ch == "The door to leave":
                 leave=True
                 return
             else:
@@ -269,9 +275,10 @@ def dining_room():
             return
 
 def office1():
+        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -280,20 +287,20 @@ def office1():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -304,11 +311,11 @@ def office1():
             ch=input("You see:" \
             "   paper and pens" \
             "   A closet" \
-            "   the door to leave").strip().title()
-            if ch == "paper and pens":
+            "   the door to leave").capitalize()
+            if ch == "Paper and pens":
                 print("You can now take notes when entering a room")
                 notesaccess=True
-            if ch=="The closet":
+            elif ch=="The closet":
                 if umbrellacollect==False:
                     if hitem1=="":
                         hitem1=umbrella
@@ -316,10 +323,12 @@ def office1():
                     elif hitem2=="":
                         hitem2=umbrella
                         umbrellacollect=True
+                    else:
+                        print("Your hands are full")
                 else:
-                    ch=input("Set item down? ").strip().title()
+                    ch=input("Set item down? ").strip().capitalize()
                     if ch == "Yes":
-                        ch=input("item1 or item2?").strip().title()
+                        ch=input("item1 or item2?").strip().capitalize()
                         if ch=="Item1":
                             hitem1=""
                             closetstorage1=hitem1
@@ -330,7 +339,7 @@ def office1():
                             print("Try the prompted answers next time")
                     else:
                         print("Okay")
-            if ch == "The door to leave":
+            elif ch == "The door to leave":
                 leave=True
                 return
             else:
@@ -339,9 +348,10 @@ def office1():
 
         
 def office2():
+        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -350,20 +360,20 @@ def office2():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -374,7 +384,7 @@ def office2():
             ch=input("You see:" \
             "   paper and pens" \
             "   A closet" \
-            "   the door to leave").strip().title()
+            "   the door to leave").strip().capitalize()
             if ch == "paper and pens":
                 print("You can now take notes when entering a room")
                 notesaccess=True
@@ -387,9 +397,9 @@ def office2():
                         hitem2=crowbar
                         crowbarcollect=True
                 else:
-                    ch=input("Set item down? ").strip().title()
+                    ch=input("Set item down? ").strip().capitalize()
                     if ch == "Yes":
-                        ch=input("item1 or item2?").strip().title()
+                        ch=input("item1 or item2?").strip().capitalize()
                         if ch=="Item1":
                             hitem1=""
                             closetstorage1=hitem1
@@ -409,9 +419,10 @@ def office2():
 
 
 def office3():
+        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -420,20 +431,20 @@ def office3():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -444,7 +455,7 @@ def office3():
             ch=input("You see:" \
             "   paper and pens" \
             "   A closet" \
-            "   the door to leave").strip().title()
+            "   the door to leave").strip().capitalize()
             if ch == "paper and pens":
                 print("You can now take notes when entering a room")
                 notesaccess=True
@@ -455,9 +466,9 @@ def office3():
                     elif hitem2=="": 
                         hitem2==raincoat
                 else:
-                    ch=input("Set item down? ").strip().title()
+                    ch=input("Set item down? ").strip().capitalize()
                     if ch == "Yes":
-                        ch=input("item1 or item2?").strip().title()
+                        ch=input("item1 or item2?").strip().capitalize()
                         if ch=="Item1":
                             hitem1=""
                             closetstorage1=hitem1
@@ -477,9 +488,10 @@ def office3():
 
 
 def breakroom():
+        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -488,20 +500,20 @@ def breakroom():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -511,8 +523,8 @@ def breakroom():
         while leave == False:
             ch=input("You see:" \
             "   a mirror" \
-            "   the door to leave").strip().title()
-            if ch == "a mirror":
+            "   the door to leave").capitalize()
+            if ch == "A mirror":
                 mirror()
             if ch == "The door to leave":
                 leave=True
@@ -524,9 +536,10 @@ def breakroom():
 
 
 def meetingroom():
+        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -535,20 +548,20 @@ def meetingroom():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -562,7 +575,7 @@ def meetingroom():
             bc=input("Would you like to: " \
             "   attack" \
             "   leave" \
-            "   defend").strip().title()
+            "   defend").strip().capitalize()
             if bc=="Attack":
                 if hitem1==umbrella or hitem2==umbrella:
                     enhel-2
@@ -589,7 +602,7 @@ def meetingroom():
         while leave == False:
                 ch=input("You see:" \
                 "   the storage room" \
-                "   the door to leave").strip().title()
+                "   the door to leave").strip().capitalize()
                 if ch == "the storage room":
                     storage()
                 if ch == "The door to leave":
@@ -600,9 +613,10 @@ def meetingroom():
 
 
 def exec1():
+        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -611,20 +625,20 @@ def exec1():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -634,8 +648,8 @@ def exec1():
         while leave == False:
             ch=input("You see:" \
             "   a man under the table" \
-            "   the door to leave").strip().title()
-            if ch == "The man":
+            "   the door to leave ").capitalize()
+            if ch == "The man under a table" or ch=="A man under the table":
                 if puzzlesolved==False:
                     if abrase>9:
                         print("You said something rude")
@@ -644,7 +658,7 @@ def exec1():
                     else:
                         print("He looks hungry")
                         if hitem1==gruel or hitem2==gruel:
-                            ch=input("Give him gruel?").strip().title()
+                            ch=input("Give him gruel?").strip().capitalize()
                             if ch=="Yes":
                                 print("He told you the answer to the puzzle")
                                 puzzlesolved=True
@@ -665,9 +679,10 @@ def exec1():
 
 
 def exec2():
+        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -676,20 +691,20 @@ def exec2():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -699,14 +714,14 @@ def exec2():
         while leave == False:
             ch=input("You see:" \
             "   a computer" \
-            "   the door to leave").strip().title()
-            if ch == "The computer":
+            "   the door to leave").capitalize()
+            if ch == "The computer" or ch=="A computer":
                 if puzzlesolved==False:
                     print("Something to do first")
-                elif puzzlesolved==True:
+                else:
                     print("The basement just opened, didn't it?")
                     baseopen=True
-            if ch == "The door to leave":
+            elif ch == "The door to leave":
                 leave=True
                 return
             else:
@@ -715,9 +730,10 @@ def exec2():
 
 
 def exec3():
+        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
-            ch=input("Heal? ").title().strip()
+            ch=input("Heal? ").capitalize().strip()
             if ch=="Yes":
                 health+=1
                 if hitem1==gruel:
@@ -726,20 +742,20 @@ def exec3():
                     hitem2=""
         if notesaccess==True:
                 while True:
-                    ch=input("Take notes? ").title().strip
+                    ch=input("Take notes? ").capitalize()
                     if ch == "Yes":
                         notesx=input("Write notes here: ")
                         dex=notes.index("")
                         notes.pop(dex)
                         notes.insert(dex, notesx)
-                    if ch == "No":
-                        ch=input("read notes?")
+                    elif ch == "No":
+                        ch=input("read notes?").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
                                 break
                             break
-                        if ch == "No":
+                        elif ch == "No":
                             print("")
                             break
                         else:
@@ -747,23 +763,199 @@ def exec3():
                     else:
                         print("Try yes or no")
         while leave == False:
-            if flashlightcollect==False:
                 ch=input("You see:" \
-                "   a flashlight" \
-                "   the door to leave").strip().title()
-                if ch == "The flashlight":
-                    if hitem1=="":
-                        hitem1=flashlight
-                    elif hitem2=="":
-                        hitem2=flashlight
-                    else:
-                        print("Your hands are full")
-            if flashlightcollect==True:
-                print("An empty box")
-                leave=True
-            if ch == "The door to leave":
-                leave=True
-                return
-            else:
-                print("Please choose an actual answer")
+                "   a closet" \
+                "   the door to leave").capitalize()
+                if ch == "The closet" or ch=="A closet":
+                    if flashlightcollect==False:
+                        if hitem1=="":
+                            hitem1=flashlight
+                        elif hitem2=="":
+                            hitem2=flashlight
+                        else:
+                            print("Your hands are full")
+                    if flashlightcollect==True:
+                        print("An empty box")
+                    leave=True
+                elif ch == "The door to leave":
+                    leave=True
+                    return
+                else:
+                    print("Please choose an actual answer")
         return
+
+
+def basement():
+    global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
+    code=[random.randint(1,10),random.randint(1,10),random.randint(1,10),random.randint(1,10)]
+    leave=False
+    success=False
+    if baseopen==True:
+        print("You're here")
+        while leave == False:
+            leave2=False
+            ch=input("You see:" \
+            "   electrical room" \
+            "   bedroom" \
+            "   grey door" \
+            "   door to leave").capitalize()
+            if ch=="Electrical room":
+                while leave2==False:
+                    ch=input("You see:" \
+                    "   electrical box" \
+                    "   the door to leave")
+                    if ch=="Electrical box":
+                        ch=input("Turn the switch off? ").strip().capitalize()
+                        if ch=="Yes":
+                            print("It cried")
+                            cry=True
+                        elif ch=="No":
+                            cry==False
+                        else:
+                            print("A real answer please")
+                    if ch=="The door to leave":
+                        leave2=True
+                    else:
+                        print("A real answer please")
+            elif ch=="bedroom":
+                while leave2==False:
+                    ch=input("You see: " \
+                    "   It's cradle" \
+                    "   a notepad" \
+                    "   the door to leave").capitalize()
+                    if ch=="Cradle":
+                        print("A cradle and it's watchful eye")
+                        if cry==True:
+                            print("The cradle is filled with one of it, the eye is closed as it weeps")
+                            if hitem1==flashlight or hitem2==flashlight:
+                                ch=input("Shine the flashlight on it? "
+                                "   yes"
+                                "   no").capitalize()
+                                if ch=="Yes":
+                                    print("It has been lit")
+                                    if hitem1==flashlight and hitem2==flashlight:
+                                        ch=input("Shine the other flashlight on the eye?" \
+                                        "   Yes" \
+                                        "   No")
+                                        while success==False:
+                                            if ch=="Yes":
+                                                print("The eye is watching it")
+                                                print("It began to play with the numbers on it's mobile")
+                                                print(code)
+                                                success=True
+                                            else:
+                                                print("Try again")
+                        if cry==False:
+                            print("An empty cradle, you're being watched")
+                    if ch=="Notepad":
+                        print("" \
+                        "   I'm a star in the sky but held by man, what am I?" \
+                        "   "   \
+                        "   The twin of the star, but never to shine as bright, what am I?" \
+                        "   "   \
+                        "   I am you, I am not you, I am anything and I am nothing, I can show you the truth, I can show you lies, I am nothing but mimicry, What am I?" \
+                        "   "   \
+                        "   In the dark I appear, but without the prying I can't be more than the dark itself"  \
+                        "   "   \
+                        "   I control it's sun, I control it's moon, my veins hold power and my heart is flipped, what am I?")
+            elif ch=="Grey door":
+                str(code)
+                ch=input("What was the old code again?: ")
+                if ch==code:
+                    print("You went through")
+                    inhaven=True
+                if not ch==code:
+                    print("You'll have to ask it")
+            elif ch=="The door to leave":
+                leave=True
+        return
+
+
+def food():
+    global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
+    leavee=False
+    while leavee==False:
+        ch=input("You see:" \
+        "   The kitchen" \
+        "   The storage room" \
+        "   The dining room" \
+        "   The door to leave ").capitalize()
+        if ch=="The kitchen":
+            kitchen()
+        elif ch=="The storage room":
+            storage()
+        elif ch=="The dining room":
+            dining_room()
+        elif ch=="The door to leave":
+            leavee=True
+            return
+        else:
+            print("Please choose a viable option")
+
+
+def ofc():
+    global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
+    leavee=False
+    while leavee==False:
+        ch=input("You see:" \
+        "   Office 1" \
+        "   Office 2" \
+        "   Office 3" \
+        "   Break room" \
+        "   Meeting room"
+        "   The door to leave").capitalize()
+        if ch=="Office 1":
+            office1()
+        elif ch=="Office 2":
+            office2()
+        elif ch=="Office 3":
+            office3()
+        elif ch=="Break room":
+            breakroom()
+        elif ch=="Meeting room":
+            meetingroom()
+        elif ch=="The door to leave":
+            leavee=True
+        else:
+            print("A real answer please")
+
+
+def exec():
+    global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
+    leavee=False
+    while leavee==False:
+        ch=input("You see:" \
+        "   executive office 1" \
+        "   executive office 2" \
+        "   executive office 3" \
+        "   Break room"
+        "   The door to leave ").capitalize()
+        if ch=="Executive office 1":
+            exec1()
+        if ch=="Executive office 2":
+            exec2()
+        if ch=="Executive office 3":
+            exec3 ()
+        if ch=="Break room":
+            breakroom()
+
+
+def outside():
+    global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
+    print("You don't remember")
+    global gamend
+    while gamend==False:
+        ch=input("You see:" \
+        "   The food building" \
+        "   The office building" \
+        "   The executive building").capitalize()
+        if ch=="The food building":
+            food()
+        if ch=="The office building":
+            ofc()
+        if ch=="The executive building":
+            exec()
+
+
+outside()
+    

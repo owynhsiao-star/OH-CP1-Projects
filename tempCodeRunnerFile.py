@@ -1,1 +1,1 @@
-11
+global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend
