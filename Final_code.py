@@ -1,5 +1,5 @@
 import random
-
+import threading
 gamend=False
 baseopen=False
 notesaccess=False
@@ -10,6 +10,8 @@ dead=False
 cry=False
 look=False
 inhaven=False
+locat="Outside"
+turntimer=30
 
 umbrellacollect=False
 flashlightcollect=False
@@ -27,7 +29,7 @@ flashlightcollect2=False
 crowbarcollect2=False
 raincoatcollect2=False
 
-
+code=[random.randint(1,10),random.randint(1,10),random.randint(1,10),random.randint(1,10)]
 #The way the items are set up is the type of item, then it's number function, (damage, healing, extend rain timer)
 
 hitem1=""#Make both hitems lists
@@ -70,11 +72,18 @@ flashlight=["Tool"]
 penandpaper=["Tool", 10]
 raincoat=["Tool"]
 
+closetslot1=umbrella
+closetslot2=crowbar
+closetslot3=raincoat
 
 mainplacelist=["office building", "food building", "executive building", "outside"]
 
 """def computer():
     2"""
+
+def win():
+    while True:
+        win=True
 
 def death():
     print("You're dead")
@@ -82,33 +91,46 @@ def death():
         dead=True
 def mirror():
     global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
-    ch=input("Which room would you like to mirror? ")
+    ch=input("Which room would you like to mirror? "
+    "   kitchen"
+    "   executive office ").strip().capitalize()
     if ch=="Kitchen":
         ch=input("You see" \
         "   gruel" \
         "   a knife")
-        if ch==gruel:
+        if ch=="gruel":
             if hitem1=="":
                 hitem1=gruel
             elif hitem2=="":
                 hitem2=gruel
             else:
                 print("Your hands are full")
+        elif ch=="knife":
+            if hitem1=="":
+                hitem1=knife
+            elif hitem2=="":
+                hitem2=knife
+            else:
+                print("You hands are full")
+        else:
+            print("A prompted answer please")
     elif ch=="Executive office":
         ch=input("You see" \
-        "   flashlight")
-        if ch==flashlight:
+        "   flashlight ").strip().capitalize()
+        if ch=="Flashlight":
             if hitem1=="":
                 hitem1=flashlight
             elif hitem2=="":
                 hitem2=flashlight
             else:
                 print("Your hands are full")
+    else:
+        print("A prompted answer please")
     return
 
 
 def kitchen():
-    global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
+    global locat, raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
     if kitaccess==True:
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
@@ -128,7 +150,7 @@ def kitchen():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -145,7 +167,7 @@ def kitchen():
             ch=input("You see:" \
             "   gruel" \
             "   knife" \
-            "   the door to leave").strip().capitalize()
+            "   the door to leave ").strip().capitalize()
             if ch == "Gruel":
                 if hitem1=="":
                     hitem1=gruel
@@ -169,7 +191,7 @@ def kitchen():
                 leave=True
                 return
             else:
-                print("Please choose an actual answer")
+                print("one of the prompted answers please")
     else:
         print("Its closed")
         return
@@ -198,7 +220,7 @@ def storage():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -214,7 +236,7 @@ def storage():
         while leave == False:
             ch=input("You see:" \
             "   crates" \
-            "   the door to leave").strip().capitalize()
+            "   the door to leave ").strip().capitalize()
             if ch == "Crates":
                 if hitem1==crowbar or hitem2==crowbar:
                     if kitaccess==False:
@@ -227,14 +249,14 @@ def storage():
                 leave=True
                 return
             else:
-                print("Please choose an actual answer")
+                print("one of the prompted answers please")
     else:
         print("It's locked")
         return 
 
 
 def dining_room():
-        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
+        global closetslot1, raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
             ch=input("Heal? ").capitalize().strip()
@@ -253,7 +275,7 @@ def dining_room():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes?  ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -277,11 +299,11 @@ def dining_room():
                 leave=True
                 return
             else:
-                print("Please choose an actual answer")
+                print("one of the prompted answers please")
             return
 
 def office1():
-        global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
+        global closetslot1, raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
         leave=False 
         if hitem1==gruel and health<10 or hitem2==gruel and health<10:
             ch=input("Heal? ").capitalize().strip()
@@ -300,7 +322,7 @@ def office1():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -321,37 +343,51 @@ def office1():
             if ch == "Paper and pens":
                 print("You can now take notes when entering a room")
                 notesaccess=True
-            elif ch=="The closet":
+            elif ch=="A closet":
                 if umbrellacollect==False:
                     if hitem1=="":
                         hitem1=umbrella
                         umbrellacollect=True
                         print("You got the umbrella")
+                        closetslot1==""
                     elif hitem2=="":
                         hitem2=umbrella
                         umbrellacollect=True
                         print("You got the umbrella")
+                        closetslot1=""
                     else:
                         print("Your hands are full")
                 else:
-                    ch=input("Set item down? ").strip().capitalize()
-                    if ch == "Yes":
-                        ch=input("item1 or item2?").strip().capitalize()
-                        if ch=="Item1":
-                            hitem1=""
-                            closetstorage1=hitem1
-                        elif ch=="Item2":
-                            hitem2=""
-                            closetstorage2=hitem2
+                    if closetslot1=="":
+                        ch=input("Set item down? ").strip().capitalize()
+                        if ch == "Yes":
+                            ch=input("item1 or item2? ").strip().capitalize()
+                            if ch=="Item1":
+                                hitem1=""
+                                closetstorage1=hitem1
+                            elif ch=="Item2":
+                                hitem2=""
+                                closetstorage2=hitem2
                         else:
                             print("Try the prompted answers next time")
+                    elif not closetslot1=="":
+                                            if hitem1=="":
+                                                hitem1=closetslot1
+                                                print("You got the ")
+                                                closetslot1==""
+                                            elif hitem2=="":
+                                                hitem2=closetslot1
+                                                print("You got the ")
+                                                closetslot1=""
+                                            else:
+                                                print("Your hands are full")
                     else:
-                        print("Okay")
+                        print("")
             elif ch == "The door to leave":
                 leave=True
                 return
             else:
-                print("Please choose an actual answer")
+                print("one of the prompted answers please")
             return
 
         
@@ -375,7 +411,7 @@ def office2():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -392,11 +428,11 @@ def office2():
             ch=input("You see:" \
             "   paper and pens" \
             "   A closet" \
-            "   the door to leave").strip().capitalize()
-            if ch == "paper and pens":
+            "   the door to leave ").strip().capitalize()
+            if ch == "Paper and pens":
                 print("You can now take notes when entering a room")
                 notesaccess=True
-            if ch=="The closet":
+            if ch=="A closet":
                 if crowbarcollect==False:
                     if hitem1=="":
                         hitem1=crowbar
@@ -411,7 +447,7 @@ def office2():
                 else:
                     ch=input("Set item down? ").strip().capitalize()
                     if ch == "Yes":
-                        ch=input("item1 or item2?").strip().capitalize()
+                        ch=input("item1 or item2? ").strip().capitalize()
                         if ch=="Item1":
                             hitem1=""
                             closetstorage1=hitem1
@@ -426,7 +462,7 @@ def office2():
                 leave=True
                 return
             else:
-                print("Please choose an actual answer")
+                print("one of the prompted answers please")
             return
 
 
@@ -450,7 +486,7 @@ def office3():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -467,11 +503,11 @@ def office3():
             ch=input("You see:" \
             "   paper and pens" \
             "   A closet" \
-            "   the door to leave").strip().capitalize()
+            "   the door to leave ").strip().capitalize()
             if ch == "Paper and pens":
                 print("You can now take notes when entering a room")
                 notesaccess=True
-            if ch=="The closet":
+            if ch=="A closet":
                 if raincoatcollect==False:
                     if hitem1=="":
                         hitem1=raincoat
@@ -481,25 +517,34 @@ def office3():
                         raincoatcollect=True
                         print("You got the raincoat")
                         hitem2==raincoat
+                    else:
+                        print("Your hands are full")
                 else:
-                    ch=input("Set item down? ").strip().capitalize()
-                    if ch == "Yes":
-                        ch=input("item1 or item2?").strip().capitalize()
+                    ch=input("Set item down or pick item up? ").strip().capitalize()
+                    if ch == "Set item down":
+                        ch=input("titem1 or item2? ").strip().capitalize()
                         if ch=="Item1":
+                            closetstorage3=hitem1
                             hitem1=""
-                            closetstorage1=hitem1
                         elif ch=="Item2":
+                            closetstorage3=hitem2
                             hitem2=""
                             closetstorage2=hitem2
                         else:
                             print("Try the prompted answers next time")
-                    else:
-                        print("Okay")
+                    elif ch=="Pick item up":
+                        if closetstorage3=="":
+                            print("It's empty")
+                        elif not closetstorage3=="":
+                            hitem1=closetstorage3
+                            closetstorage3=""
+                    else: 
+                        print("One of the prompted answers please")
             if ch == "The door to leave":
                 leave=True
                 return
             else:
-                print("Please choose an actual answer")
+                print("one of the prompted answers please")
             return
 
 
@@ -523,7 +568,7 @@ def breakroom():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -539,14 +584,14 @@ def breakroom():
         while leave == False:
             ch=input("You see:" \
             "   a mirror" \
-            "   the door to leave").capitalize()
+            "   the door to leave ").capitalize()
             if ch == "A mirror":
                 mirror()
-            if ch == "The door to leave":
+            elif ch == "The door to leave":
                 leave=True
                 return
             else:
-                print("Please choose an actual answer")
+                print("one of the prompted answers please")
 
             return
 
@@ -572,7 +617,7 @@ def meetingroom():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -594,7 +639,7 @@ def meetingroom():
             bc=input("Would you like to: " \
             "   attack" \
             "   leave" \
-            "   defend").strip().capitalize()
+            "   defend ").strip().capitalize()
             if bc=="Attack":
                 if hitem1==umbrella or hitem2==umbrella:
                     enhel-2
@@ -620,14 +665,13 @@ def meetingroom():
                 massdead=True
                 print("You won!")
             if health==0:
-                print("You lose!")
                 death()
         if dead==False:
             print("You noticed it broke down the wall to the storage room")
             while leave == False:
                     ch=input("You see:" \
                     "   the storage room" \
-                    "   the door to leave").strip().capitalize()
+                    "   the door to leave ").strip().capitalize()
                     if ch == "The storage room":
                         storageaccess=True
                         storage()
@@ -635,7 +679,7 @@ def meetingroom():
                         leave=True
                         return
                     else:
-                        print("Please choose an actual answer")
+                        print("one of the prompted answers please")
             
 
 
@@ -659,7 +703,7 @@ def exec1():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -687,7 +731,7 @@ def exec1():
                         if hitem1==gruel or hitem2==gruel:
                             ch=input("Give him gruel?"
                             "   yes"
-                            "   no" ).strip().capitalize()
+                            "   no ").strip().capitalize()
                             if ch=="Yes":
                                 print("He told you the answer to the puzzle")
                                 puzzlesolved=True
@@ -707,7 +751,7 @@ def exec1():
                 leave=True
                 return
             else:
-                print("Please choose an actual answer")
+                print("one of the prompted answers please")
                 return
 
 
@@ -731,7 +775,7 @@ def exec2():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -747,7 +791,7 @@ def exec2():
         while leave == False:
             ch=input("You see:" \
             "   a computer" \
-            "   the door to leave").capitalize()
+            "   the door to leave ").capitalize()
             if ch == "The computer" or ch=="A computer":
                 if puzzlesolved==False:
                     print("Something to do first")
@@ -758,7 +802,7 @@ def exec2():
                 leave=True
                 return
             else:
-                print("Please choose an actual answer")
+                print("one of the prompted answers please")
         return
 
 
@@ -782,7 +826,7 @@ def exec3():
                         notes.pop(dex)
                         notes.insert(dex, notesx)
                     elif ch == "No":
-                        ch=input("read notes?").capitalize()
+                        ch=input("read notes? ").capitalize()
                         if ch == "Yes":
                             for i in notes:
                                 print(i)
@@ -798,7 +842,7 @@ def exec3():
         while leave == False:
                 ch=input("You see:" \
                 "   a closet" \
-                "   the door to leave").capitalize()
+                "   the door to leave ").capitalize()
                 if ch == "The closet" or ch=="A closet":
                     if flashlightcollect==False:
                         if hitem1=="":
@@ -816,13 +860,128 @@ def exec3():
                     leave=True
                     return
                 else:
-                    print("Please choose an actual answer")
+                    print("one of the prompted answers please")
         return
 
 
-def basement():
+def house():
+    leave=False
+    while leave==False:
+        ch=input("You see" \
+        "   The angel" \
+        "   the path back ").strip().title()
+        if ch=="The angel":
+            ch=input("Is it time to go?")
+            if ch=="Yes":
+                print("Let us go, then")
+                print("You won")
+                win()
+            else:
+                print("I shall wait then")
+        elif ch=="The path back":
+            leave=True
+
+
+def haven():
     global raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
-    code=[random.randint(1,10),random.randint(1,10),random.randint(1,10),random.randint(1,10)]
+    left=0
+    right=0
+    enda=4
+    back=False
+    turncount=0
+    print("It's your ending")
+    while gamend==False:
+        ch=input("The world is bright green, there is:"
+                "   A path to the left"
+                "   A path to the right"
+                "   A path to the house ").strip().capitalize()
+        if ch=="A path to the left":
+            while left>0:
+                left+=1
+                if left==5:
+                    print("Well wouldn't you know it")
+                    print("\n")
+                    print("\n")
+                    print("\n")
+                    print("\n")
+                    print("There is a door, through the door sits a house that isn't familiar, a hand knocked on the door")
+                    print("The peading wires came out of the door")
+                    while gamend==False:
+                        if health<1:
+                            death()
+                        if turncount==15:
+                            if hitem1==umbrella or hitem2==umbrella and hitem1==raincoat or hitem2==raincoat:
+                                gamend=True
+                                print("The rain began to fall")
+                                print("You went through the door")
+                                print("Through the door you went home, the house isn't familiar, but the feeling of unfamiliarity now is")
+                                print("You won")
+                            else:
+                                print("The rain began to fall")
+                                print("A piece of the puzzle was missing")
+                                print('"Goodbye"')
+                                death()
+                        print(health)
+                        ch=input("Attack" \
+                        "   Defend ").strip().capitalize()
+                        if ch=="Attack":
+                            print("You hit the pleading wires")
+                            print("No you didn't")
+                        elif ch=="Defend":
+                            defense=random.randint(1,10)
+                        else:
+                            print("Not an option")
+                        ench=random.randint(1,3)
+                        if ench==1:
+                            plead=input("PLEAD ")
+                            timer=threading.Thread(target=haven, daemon=True)
+                            timer.start()
+                            timer.join(timeout=5)
+                            if timer.is_alive():
+                                health-=4
+                                turncount+=1
+                                print("You didn't plead")
+                            else:
+                                print("It plead back")
+                                turncount+=1
+                        if ench==2:
+                            plead=input("PLEAD ")
+                            timer=threading.Thread(target=haven, daemon=True)
+                            timer.start()
+                            timer.join(timeout=5)
+                            if timer.is_alive():
+                                health-=4
+                                turncount+=1
+                                print("You didn't plead")
+                            else:
+                                print("It plead back")
+                                turncount+=1
+                        if ench==3:
+                            print("what are you waiting for?")
+                ch=input("There is a path forward and a path back ")
+                if ch=="A path forward":
+                    left+=1
+                elif ch=="A path back":
+                    left-=1
+                else:
+                    print("A prompted answer please")
+        elif ch=="A path to the right":
+            while back==False:
+                ch=input("Go back? ")
+                if ch=="No":
+                    right+=1
+                elif ch=="Yes":
+                    back=True
+                else:
+                    print("Please choose a prompted answer")
+        elif ch=="A path to the house":
+            house()
+        else:
+            print("A prompted answer, please")
+                
+                
+def basement():
+    global code, raincoat, penandpaper, flashlight, gruel, umbrella, crowbar, knife, notes, closetstorage3, closetstorage2, closetstorage1, abrase, desp, nutri, odamage, health, hitems, hitem2, hitem1, raincoatcollect2, crowbarcollect2, umbrellacollect2, flashlightcollect2, puzzlesolved, manfed, crateopen, angel, wiredead, massdead, raincoatcollect, crowbarcollect, flashlightcollect, umbrellacollect, inhaven, look, cry, dead, flee, storageaccess, kitaccess, baseopen, gamend, notesaccess
     leave=False
     success=False
     if baseopen==True:
@@ -833,12 +992,12 @@ def basement():
             "   electrical room" \
             "   bedroom" \
             "   grey door" \
-            "   door to leave ").capitalize()
+            "   door to leave  ").capitalize()
             if ch=="Electrical room":
                 while leave2==False:
                     ch=input("You see:" \
                     "   electrical box" \
-                    "   the door to leave ")
+                    "   the door to leave  ").capitalize()
                     if ch=="Electrical box":
                         ch=input("Turn the switch off? ").strip().capitalize()
                         if ch=="Yes":
@@ -847,31 +1006,32 @@ def basement():
                         elif ch=="No":
                             cry==False
                         else:
-                            print("A real answer please")
+                            print("one of the prompted answers please")
                     elif ch=="The door to leave":
                         leave2=True
                     else:
-                        print("A real answer please")
-            elif ch=="bedroom":
-                while leave2==False:
+                        print("one of the prompted answers please")
+            elif ch=="Bedroom":
+                leave2=False
+                while leave2==False: 
                     ch=input("You see: " \
                     "   It's cradle" \
                     "   a notepad" \
-                    "   the door to leave ").capitalize()
-                    if ch=="Cradle":
+                    "   the door to leave  ").capitalize()
+                    if ch=="It's cradle":
                         print("A cradle and it's watchful eye")
                         if cry==True:
                             print("The cradle is filled with one of it, the eye is closed as it weeps")
                             if hitem1==flashlight or hitem2==flashlight:
                                 ch=input("Shine the flashlight on it? "
                                 "   yes"
-                                "   no").capitalize()
+                                "   no ").capitalize()
                                 if ch=="Yes":
                                     print("It has been lit")
                                     if hitem1==flashlight and hitem2==flashlight:
                                         ch=input("Shine the other flashlight on the eye?" \
                                         "   Yes" \
-                                        "   No")
+                                        "   No ").strip().capitalize()
                                         while success==False:
                                             if ch=="Yes":
                                                 print("The eye is watching it")
@@ -882,7 +1042,7 @@ def basement():
                                                 print("Try again")
                         if cry==False:
                             print("An empty cradle, you're being watched")
-                    if ch=="Notepad":
+                    elif ch=="Notepad":
                         print("" \
                         "   I'm a star in the sky but held by man, what am I?" \
                         "   "   \
@@ -893,16 +1053,32 @@ def basement():
                         "   In the dark I appear, but without the prying I can't be more than the dark itself"  \
                         "   "   \
                         "   I control it's sun, I control it's moon, my veins hold power and my heart is flipped, what am I?")
+                    elif ch=="The door to leave":
+                        leave2=True
+                    else:
+                        print("Choose one of the prompted answers")
             elif ch=="Grey door":
-                str(code)
-                ch=input("What was the old code again?: ")
-                if ch==code:
-                    print("You went through")
-                    inhaven=True
-                if not ch==code:
-                    print("You'll have to ask it")
+                leave2=False
+                while leave2==False:
+                    ch=input("Would you like to enter the code? ").strip().capitalize()
+                    if ch=="Yes":
+                        ch=list(input("What was the old code again?: "))
+                        if ch==code:
+                            print("You went through")
+                            haven()
+                        elif not ch==code:
+                            print("You'll have to ask it")
+                        else:
+                            print("That isnt the code")
+                    elif ch=="No":
+                        print("You left")
+                        leave=True
+                    else:
+                        print("A prompted answer please")
             elif ch=="The door to leave":
                 leave=True
+            else:
+                print("A prompted answer please")
         return
 
 
@@ -916,15 +1092,30 @@ def food():
         "   The dining room" \
         "   The door to leave ").capitalize()
         if ch=="The kitchen":
+            
+                 
+                 
             kitchen()
         elif ch=="The storage room":
+            
+                 
+                 
             storage()
         elif ch=="The dining room":
+            
+                 
+                 
             dining_room()
         elif ch=="The door to leave":
+            
+                  
+                 
             leavee=True
             return
         else:
+            
+                  
+                 
             print("Please choose a viable option")
 
 
@@ -938,21 +1129,46 @@ def ofc():
         "   Office 3" \
         "   Break room" \
         "   Meeting room"
-        "   The door to leave").capitalize()
+        "   The door to leave ").capitalize()
         if ch=="Office 1":
+            
+                 
+                 
             office1()
         elif ch=="Office 2":
+            
+                 
+                 
             office2()
         elif ch=="Office 3":
+            
+                 
+                 
             office3()
         elif ch=="Break room":
+            
+            
+                 
+                 
             breakroom()
         elif ch=="Meeting room":
+            
+            
+                 
+                 
             meetingroom()
         elif ch=="The door to leave":
+            
+            
+                 
+                 
             leavee=True
         else:
-            print("A real answer please")
+            
+            
+                 
+                 
+            print("one of the prompted answers please")
 
 
 def exec():
@@ -967,19 +1183,50 @@ def exec():
         "   the basement door" \
         "   The door to leave ").capitalize()
         if ch=="Executive office 1":
+            
+            
+                 
+                 
             exec1()
         elif ch=="Executive office 2":
+            
+            
+                  
+                 
             exec2()
         elif ch=="Executive office 3":
+            
+            
+                 
+                 
             exec3 ()
         elif ch=="Break room":
+            
+            
+                 
+                 
             breakroom()
         elif ch=="The basement door":
+            
+            
+                 
+                 
             if baseopen==True:
+                
+                     
+                     
                 basement()
         elif ch=="The door to leave":
+            
+            
+                 
+                 
             leavee=True
         else:
+            
+            
+                 
+                 
             print("Please choose a prompted option")
 
 
@@ -991,14 +1238,30 @@ def outside():
         ch=input("You see:" \
         "   The food building" \
         "   The office building" \
-        "   The executive building").capitalize()
+        "   The executive building ").capitalize()
         if ch=="The food building":
+            
+            
+                 
+                 
             food()
         elif ch=="The office building":
+            
+            
+                  
+                 
             ofc()
         elif ch=="The executive building":
+            
+            
+                  
+                 
             exec()
         else:
+            
+            
+                 
+                 
             print("Please choose a prompted option")
 
 
